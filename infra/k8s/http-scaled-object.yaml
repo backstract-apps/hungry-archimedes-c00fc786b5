@@ -1,0 +1,24 @@
+kind: HTTPScaledObject
+apiVersion: http.keda.sh/v1alpha1
+metadata:
+  name: hungry-archimedes-c00fc786b5-scaler
+  namespace: apps-dev
+spec:
+  hosts:
+    - cc1fbde45ead-in-south-01.mayson.dev
+  pathPrefixes:
+    - /ap-southeast-1-backstractelb-eccc3e-coll-71608f97bae7458ba661a8f64ad82be4/ # e.g. /infallible-naveen-... hungry-archimedes-c00fc786b5/
+  scaleTargetRef:
+    name: hungry-archimedes-c00fc786b5-depl
+    kind: Deployment
+    apiVersion: apps/v1
+    service: hungry-archimedes-c00fc786b5-srv # e.g. coll-8a2a...-srv
+    port: 80
+  replicas:
+    min: 0
+    max: 10
+  scaledownPeriod: 604800 #inseconds
+  scalingMetric:
+    requestRate:
+      targetValue: 100
+      window: 1m
